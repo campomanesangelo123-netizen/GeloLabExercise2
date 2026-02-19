@@ -1,0 +1,61 @@
+<h2>Featured ID Laces</h2>
+
+<!-- CATEGORY FILTER -->
+<label>Filter by Category:</label>
+<select [(ngModel)]="selectedCategory">
+  <option value="All">All</option>
+  <option value="Premium">Premium</option>
+  <option value="Classic">Classic</option>
+  <option value="VIP">VIP</option>
+</select>
+
+<hr>
+
+<p><strong>Items in Cart:</strong> {{ cart.length }}</p>
+
+<!-- PRODUCTS -->
+<div class="products">
+  <div class="product-card" *ngFor="let item of filteredProducts">
+    <h3>{{ item.name }}</h3>
+
+    <p class="price">
+      {{ item.price | currency:'PHP':'symbol' }}
+    </p>
+
+    <p *ngIf="item.available; else outStock" style="color: green;">
+      Available
+    </p>
+
+    <ng-template #outStock>
+      <p style="color:red;">Out of Stock</p>
+    </ng-template>
+
+    <button
+      (click)="addToCart(item)"
+      [disabled]="!item.available">
+      Add to Cart
+    </button>
+  </div>
+</div>
+
+<hr>
+
+<!-- CART SECTION -->
+<h3>Your Cart</h3>
+
+<div *ngIf="cart.length === 0">
+  Cart is empty.
+</div>
+
+<ul>
+  <li *ngFor="let item of cart; let i = index">
+    {{ item.name }} -
+    {{ item.price | currency:'PHP':'symbol' }}
+
+    <button (click)="removeFromCart(i)">
+      Remove
+    </button>
+  </li>
+</ul>
+
+<h3>Total: {{ total | currency:'PHP':'symbol' }}</h3>
