@@ -30,7 +30,12 @@ export class Products {
   cart: Product[] = [];
 
   addToCart(product: Product) {
+    if (!product.available) {
+      alert(`${product.name} is out of stock!`);
+      return;
+    }
     this.cart.push(product);
+    alert(`${product.name} added to cart!`);
   }
 
   removeFromCart(index: number) {
